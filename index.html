@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad Laura Valería</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        /* ANIMACIONES PARA LOS COPOS DE NIEVE */
+        @keyframes caerNieve {
+            0% {
+                transform: translateY(-100px) translateX(0px);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(100vh) translateX(30px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes caerNieveLento {
+            0% {
+                transform: translateY(-100px) translateX(0px);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(100vh) translateX(-20px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes caerNieveDiagonal {
+            0% {
+                transform: translateY(-100px) translateX(0px);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.7;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes flotarSuavemente {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-10px) translateX(5px);
+            }
+        }
+
+        /* NUEVO: Animación para latido del corazón */
+        @keyframes latidoCorazon {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* CAPA 1: Fondo principal desenfocado CON BORDE NEGRO */
+        .capa-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('Imagen/fondo.webp');
+            background-size: cover;
+            background-position: center;
+            filter: blur(4px);
+            z-index: 1;
+            border: 2px solid #000000;
+            box-sizing: border-box;
+        }
+
+        /* CONTENEDOR PRINCIPAL QUE CENTRA TODO */
+        .contenedor-principal {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* CAPA 2: Marco decorativo (el "portal" de ramas) CON BORDE NEGRO */
+        .contenedor-marco {
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            background-image: url(Imagen/fondo1.jpg);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: 2;
+            border: 3px solid #000000;
+            border-radius: 5px;
+            animation: flotarSuavemente 6s infinite ease-in-out;
+        }
+
+        /* Estilos para el texto dentro del marco */
+        h1 {
+            color: #8b0000;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            line-height: 1.3;
+            /* NUEVO: Animación de latido para el título */
+            animation: latidoCorazon 3s infinite ease-in-out;
+        }
+
+        .autor {
+            color: #2d5016;
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        /* CAMBIO APLICADO: Texto centrado y fondo VERDE MEDIO (#b8d8b8) */
+        .mensaje {
+            color: #1a330c;
+            text-align: center; /* Cambiado de left a center */
+            font-size: 1.15em;
+            line-height: 1.8;
+            background-color: #b8d8b8; /* VERDE MEDIO MÁS OSCURO */
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #8cb48c; /* Borde verde más oscuro para contraste */
+        }
+
+        .mensaje p {
+            margin-bottom: 25px;
+            text-align: center; /* Asegura que cada párrafo esté centrado */
+        }
+
+        .mensaje p:last-child {
+            margin-bottom: 0;
+        }
+
+        .enfasis {
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.3em;
+            margin: 25px 0;
+            color: #8b0000;
+            /* NUEVO: Animación de latido para el texto enfatizado */
+            animation: latidoCorazon 2s infinite ease-in-out;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.85); /* Fondo blanco más opaco */
+            border-radius: 10px;
+            display: inline-block;
+            border: 2px solid #8cb48c; /* Borde que combina con el fondo */
+        }
+
+        .firma {
+            font-size: 1.6em;
+            margin-top: 30px;
+            text-align: center; /* Cambiado de right a center */
+            font-style: italic;
+            color: #2d5016;
+            font-weight: bold;
+            padding: 15px;
+            background-color: rgba(184, 216, 184, 0.9); /* VERDE MEDIO para la firma */
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px solid #8cb48c; /* Mismo borde que el mensaje */
+        }
+
+        /* NUEVO: Estilo mejorado para la referencia musical */
+        .referencia-musical {
+            font-size: 1em;
+            color: #2d5016;
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 1px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .referencia-musical:hover {
+            background-color: rgba(255, 255, 255, 0.8);
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Estilo para los emojis */
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* NUEVO: CONTROLES DE MÚSICA */
+        .controles-musica {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 12px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border: 2px solid #8b0000;
+        }
+
+        .boton-musica {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #8b0000;
+            border: none;
+            color: white;
+            font-size: 1.3em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .boton-musica:hover {
+            background-color: #a00000;
+            transform: scale(1.1);
+        }
+
+        .boton-musica:active {
+            transform: scale(0.95);
+        }
+
+        .volumen-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .volumen-contenedor input[type="range"] {
+            width: 80px;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #555;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .volumen-contenedor input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #8b0000;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+
+        .indicador-musica {
+            color: white;
+            font-size: 0.85em;
+            white-space: nowrap;
+            padding: 5px 10px;
+            background-color: rgba(139, 0, 0, 0.5);
+            border-radius: 20px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .controles-musica:hover .indicador-musica {
+            display: block;
+        }
+
+        /* CAPA 3: Elementos decorativos flotantes (copos de nieve, estrellas) */
+        .elemento-flotante {
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        /* Estilos específicos para cada copo de nieve */
+        .copo-nieve-1 {
+            top: 15%;
+            left: 10%;
+            width: 35px;
+            height: 35px;
+            background-image: url(Imagen/Copo\ de\ nieve.png);
+            opacity: 0.8;
+            animation: caerNieve 15s infinite linear;
+            animation-delay: 0s;
+        }
+
+        .copo-nieve-2 {
+            top: 25%;
+            right: 15%;
+            width: 25px;
+            height: 25px;
+            background-image: url(Imagen/Copo\ de\ nieve\ 1.png);
+            opacity: 0.6;
+            animation: caerNieveLento 20s infinite linear;
+            animation-delay: 2s;
+        }
+
+        .copo-nieve-3 {
+            top: 5%;
+            left: 20%;
+            width: 20px;
+            height: 20px;
+            background-image: url(Imagen/Copo\ de\ nieves.png);
+            opacity: 0.7;
+            animation: caerNieveLento 22s infinite linear;
+            animation-delay: 5s;
+        }
+
+        .copo-nieve-4 {
+            top: 10%;
+            left: 80%;
+            width: 30px;
+            height: 30px;
+            background-image: url(Imagen/Copo\ de\ nieve.png);
+            opacity: 0.6;
+            animation: caerNieve 14s infinite linear;
+            animation-delay: 3s;
+        }
+
+        .copo-nieve-5 {
+            top: 8%;
+            left: 50%;
+            width: 15px;
+            height: 15px;
+            background-image: url(Imagen/Copo\ de\ nieve.png);
+            opacity: 0.5;
+            animation: caerNieveDiagonal 25s infinite linear;
+            animation-delay: 7s;
+        }
+
+        .estrella-brillante {
+            top: 70%;
+            left: 5%;
+            width: 40px;
+            height: 40px;
+            background-image: url(Imagen/Estrella\ brillantes.webp);
+            opacity: 0.9;
+            animation: caerNieveDiagonal 18s infinite linear;
+            animation-delay: 1s;
+        }
+
+        .estrella-brillante-2 {
+            top: 20%;
+            right: 5%;
+            width: 25px;
+            height: 25px;
+            background-image: url(Imagen/Estrella\ brillante\ 1.webp);
+            opacity: 0.7;
+            animation: caerNieveLento 19s infinite linear;
+            animation-delay: 4s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contenedor-marco {
+                padding: 40px 20px;
+                background-size: cover;
+                animation: none;
+            }
+
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .mensaje {
+                padding: 20px;
+                font-size: 1em;
+                background-color: #c5e1c5; /* Verde ligeramente más claro en móvil */
+            }
+
+            .firma {
+                font-size: 1.4em;
+                padding: 10px;
+                background-color: rgba(197, 225, 197, 0.9); /* Ajustado para móvil */
+            }
+
+            .enfasis {
+                font-size: 1.1em;
+                padding: 12px;
+            }
+
+            /* NUEVO: Ajustes para controles de música en móvil */
+            .controles-musica {
+                bottom: 10px;
+                right: 10px;
+                padding: 10px;
+                gap: 10px;
+            }
+
+            .boton-musica {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+
+            .volumen-contenedor input[type="range"] {
+                width: 70px;
+            }
+
+            .indicador-musica {
+                font-size: 0.75em;
+                padding: 4px 8px;
+            }
+
+            /* Reduce el número de copos en móvil para mejor rendimiento */
+            .copo-nieve-4,
+            .copo-nieve-5,
+            .estrella-brillante-2 {
+                display: none;
+            }
+        }
+
+        /* NUEVO: Estilos para móviles muy pequeños */
+        @media (max-width: 480px) {
+            .contenedor-marco {
+                padding: 30px 15px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .mensaje {
+                padding: 15px;
+                font-size: 0.95em;
+                background-color: #d0e8d0; /* Verde aún más claro en móviles pequeños */
+            }
+
+            .enfasis {
+                font-size: 1.1em;
+                padding: 10px;
+            }
+
+            .firma {
+                font-size: 1.2em;
+                padding: 8px;
+                background-color: rgba(208, 232, 208, 0.9); /* Ajustado para móviles pequeños */
+            }
+
+            .controles-musica {
+                flex-direction: column;
+                border-radius: 25px;
+                padding: 12px 10px;
+                gap: 8px;
+                right: 5px;
+                bottom: 5px;
+            }
+
+            .volumen-contenedor {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .volumen-contenedor input[type="range"] {
+                width: 60px;
+            }
+
+            .indicador-musica {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- CAPA 1: Fondo desenfocado -->
+    <div class="capa-fondo"></div>
+
+    <!-- CAPA 3: Elementos decorativos flotantes (8 elementos para efecto de nieve abundante) -->
+    <div class="elemento-flotante copo-nieve-1"></div>
+    <div class="elemento-flotante copo-nieve-2"></div>
+    <div class="elemento-flotante copo-nieve-3"></div>
+    <div class="elemento-flotante copo-nieve-4"></div>
+    <div class="elemento-flotante copo-nieve-5"></div>
+    <div class="elemento-flotante estrella-brillante"></div>
+    <div class="elemento-flotante estrella-brillante-2"></div>
+
+    <!-- NUEVO: CONTROLES DE MÚSICA FLOTANTES -->
+    <div class="controles-musica">
+        <button class="boton-musica" id="playPauseBtn">▶️</button>
+        <div class="volumen-contenedor">
+            <span>🔊</span>
+            <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.3">
+        </div>
+        <div class="indicador-musica" id="musicIndicator">Música: Navideña</div>
+    </div>
+
+    <div class="contenedor-principal">
+        <!-- CAPA 2: Marco decorativo (contiene el texto) -->
+        <div class="contenedor-marco">
+            <h1><span class="emoji">🎄</span> Feliz Navidad Laura Valería</h1>
+
+            <div class="autor">
+                De : Sammy Novoa
+            </div>
+
+            <div class="mensaje">
+                <p> Estimada Valería</p>
+
+                <p>Al igual que tu primera carta<br>
+                    yo no soy bueno con las palabras<br>
+                    Pero quisiera intentar darte mi mensaje<br>
+                    esto para mí es realmente especial, <br>
+                    porque creo que será tu primer regalo <br>
+                    en visperas de navidades.<br>
+                    espero poder entregar todo lo que<br>
+                    quiero poder transmitirte</p>
+
+                <p>Nose como iniciar esto sin antes <br>
+                    explicarme que mi vida antes de <br>
+                    conocerte contenía muchas tragedias<br>
+                    era lo que más veía y mi percepcion<br>
+                    estaba casi depresiva.<br>
+                    Pero cuando apareciste tú, con tu <br>
+                    humor, caracter, estilo de vida,<br>
+                    tu risa, ojitos, labios, tu voz <br>
+                    kenay, con bebe(tu perro), <br>
+                    tus paisajes, tu regalito,<br>
+                    tu silencio, tu ruido, tus quejas,<br>
+                    tus gustos, intensa, tu respiro, <br>
+                    Saber que te gusta escribir y <br>
+                    variadas cosas.. <br>
+                    prendiste en mí algo que hace años<br>
+                    no solía estar encendido, me hiciste<br>
+                    darme cuenta y contemplo tu filosofía <br>
+                    de vida de amar y apreciar todo, de <br>
+                    darme cuenta que puedo amarme, <br>
+                    de disfrutar de algo que se basa<br>
+                    puramente de sentimientos, eres una <br>
+                    persona que increiblemente amo de una<br>
+                    manera tan única, me emociono cada día<br>
+                    por hablarte y escuchar esa voz chillona<br>
+                    que tenes, eres increible en todos <br>
+                    sentidos, tu valería lograste hacerme<br>
+                    sentir varíos sentimientos que no sabía<br>
+                    que existian en mí, nunca llore por <br>
+                    una persona externa, a pesar que te<br>
+                    e demostrado lo contrario jaja,<br>
+                    eres todo lo que quiero y anhelo</p>
+
+                <p>quiero estar contigo sin contar <br>
+                    el tiempo. solo deseo disfrutar <br>
+                    y estar ahí para tí, aunque no sea <br>
+                    perfecto, quiero intentar formar mi <br>
+                    vida contigo, prefiero estar contigo y<br>
+                    cuidarte, amarte y respetarte mi niña.<br>
+                    porque eres todo lo que anhelo.<br>
+                </p>
+
+                <div class="enfasis">
+                   ¿Deseas ser mi pareja?<br>
+                </div>
+            </div>
+
+            <div class="firma">
+Feliz navidad mi niña<br>
+     Espero que la pases grandioso <br>
+    junto a tu familia     </div>
+
+        </div>
+    </div>
+
+    <!-- NUEVO: ELEMENTO DE AUDIO PARA TU PROPIA MÚSICA -->
+    <!-- IMPORTANTE: Configurado para usar tu música local -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <!-- Opción 1: Música en línea (COMENTADA) -->
+        <!-- <source src="https://assets.mixkit.co/music/preview/mixkit-christmas-is-coming-1188.mp3" type="audio/mpeg"> -->
+
+        <!-- Opción 2: Música local - ACTIVADA -->
+        <source src="musica/Musica.mp3" type="audio/mpeg">
+
+        <!-- Opción 3: Si tu música tiene otro formato, puedes añadir más líneas -->
+        <!-- <source src="musica/navidad.ogg" type="audio/ogg"> -->
+        <!-- <source src="musica/navidad.wav" type="audio/wav"> -->
+
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <!-- NUEVO: SCRIPT PARA CONTROLAR LA MÚSICA -->
+    <script>
+        // Control de música
+        const audioPlayer = document.getElementById('backgroundMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeControl = document.getElementById('volumeControl');
+        const musicIndicator = document.getElementById('musicIndicator');
+        const playSongBtn = document.getElementById('playSongBtn');
+
+        // Configurar volumen inicial
+        audioPlayer.volume = volumeControl.value;
+
+        // Controlar reproducción
+        playPauseBtn.addEventListener('click', function () {
+            if (audioPlayer.paused) {
+                audioPlayer.play()
+                    .then(() => {
+                        playPauseBtn.innerHTML = '⏸️';
+                        musicIndicator.textContent = 'Reproduciendo...';
+                        musicIndicator.style.backgroundColor = 'rgba(0, 100, 0, 0.7)';
+                    })
+                    .catch(error => {
+                        console.log('Error al reproducir:', error);
+                        musicIndicator.textContent = 'Haz clic para reproducir';
+                        musicIndicator.style.backgroundColor = 'rgba(139, 0, 0, 0.7)';
+
+                        // Mostrar mensaje específico si hay error de archivo
+                        if (error.name === 'NotSupportedError') {
+                            musicIndicator.textContent = 'Error: Formato no soportado';
+                        }
+                    });
+            } else {
+                audioPlayer.pause();
+                playPauseBtn.innerHTML = '▶️';
+                musicIndicator.textContent = 'Pausado';
+                musicIndicator.style.backgroundColor = 'rgba(139, 0, 0, 0.7)';
+            }
+
+            // Mostrar indicador temporalmente
+            musicIndicator.style.display = 'block';
+            setTimeout(() => {
+                const controls = document.querySelector('.controles-musica');
+                if (!controls.matches(':hover')) {
+                    musicIndicator.style.display = 'none';
+                }
+            }, 2000);
+        });
+
+        // Controlar volumen
+        volumeControl.addEventListener('input', function () {
+            audioPlayer.volume = this.value;
+
+            // Mostrar nivel de volumen
+            const volumePercent = Math.round(this.value * 100);
+            musicIndicator.textContent = `Volumen: ${volumePercent}%`;
+            musicIndicator.style.display = 'block';
+            musicIndicator.style.backgroundColor = 'rgba(139, 0, 0, 0.7)';
+
+            setTimeout(() => {
+                const controls = document.querySelector('.controles-musica');
+                if (!controls.matches(':hover')) {
+                    musicIndicator.style.display = 'none';
+                }
+            }, 1500);
+        });
+
+        // Reproducir al hacer clic en la referencia musical
+        if (playSongBtn) {
+            playSongBtn.addEventListener('click', function () {
+                if (audioPlayer.paused) {
+                    audioPlayer.play()
+                        .then(() => {
+                            playPauseBtn.innerHTML = '⏸️';
+                            musicIndicator.textContent = 'Reproduciendo desde enlace';
+                            musicIndicator.style.display = 'block';
+                            musicIndicator.style.backgroundColor = 'rgba(0, 100, 0, 0.7)';
+
+                            setTimeout(() => {
+                                const controls = document.querySelector('.controles-musica');
+                                if (!controls.matches(':hover')) {
+                                    musicIndicator.style.display = 'none';
+                                }
+                            }, 2000);
+                        })
+                        .catch(error => {
+                            console.log('Error al reproducir desde enlace:', error);
+                            musicIndicator.textContent = 'Error: Archivo no encontrado';
+                            musicIndicator.style.display = 'block';
+                            musicIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.7)';
+
+                            // Mostrar instrucciones si el archivo no existe
+                            setTimeout(() => {
+                                musicIndicator.textContent = 'Coloca música en /musica/Musica.mp3';
+                                setTimeout(() => {
+                                    if (!controls.matches(':hover')) {
+                                        musicIndicator.style.display = 'none';
+                                    }
+                                }, 3000);
+                            }, 2000);
+                        });
+                }
+
+                // Efecto visual de clic
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        }
+
+        // Mostrar/Ocultar indicador al pasar el mouse
+        const controls = document.querySelector('.controles-musica');
+        controls.addEventListener('mouseenter', function () {
+            musicIndicator.style.display = 'block';
+        });
+
+        controls.addEventListener('mouseleave', function () {
+            musicIndicator.style.display = 'none';
+        });
+
+        // Efecto de bienvenida al cargar la página
+        window.addEventListener('load', function () {
+            // Verificar si el archivo de música existe
+            audioPlayer.addEventListener('error', function (e) {
+                console.log('Error al cargar el audio:', audioPlayer.error);
+                musicIndicator.textContent = '⚠️ Música no encontrada';
+                musicIndicator.style.display = 'block';
+                musicIndicator.style.backgroundColor = 'rgba(255, 165, 0, 0.7)';
+
+                setTimeout(() => {
+                    if (!controls.matches(':hover')) {
+                        musicIndicator.style.display = 'none';
+                    }
+                }, 4000);
+            });
+
+            // Pequeña animación de bienvenida
+            setTimeout(() => {
+                musicIndicator.textContent = '🎵 ¡Bienvenido! 🎵';
+                musicIndicator.style.display = 'block';
+                musicIndicator.style.backgroundColor = 'rgba(255, 215, 0, 0.7)';
+
+                setTimeout(() => {
+                    if (!controls.matches(':hover')) {
+                        musicIndicator.style.display = 'none';
+                    }
+                }, 3000);
+            }, 1000);
+        });
+
+        // Intentar reproducir automáticamente cuando el usuario interactúa con la página
+        let audioStarted = false;
+
+        function startAudioOnInteraction() {
+            if (!audioStarted && audioPlayer.paused) {
+                audioPlayer.play()
+                    .then(() => {
+                        playPauseBtn.innerHTML = '⏸️';
+                        audioStarted = true;
+                    })
+                    .catch(error => {
+                        // Silenciar el error, el usuario debe interactuar primero
+                    });
+
+                // Remover los event listeners después del primer intento
+                document.removeEventListener('click', startAudioOnInteraction);
+                document.removeEventListener('touchstart', startAudioOnInteraction);
+                document.removeEventListener('keydown', startAudioOnInteraction);
+            }
+        }
+
+        // Agregar event listeners para diferentes tipos de interacción
+        document.addEventListener('click', startAudioOnInteraction);
+        document.addEventListener('touchstart', startAudioOnInteraction);
+        document.addEventListener('keydown', startAudioOnInteraction);
+    </script>
+</body>
+
+</html>
